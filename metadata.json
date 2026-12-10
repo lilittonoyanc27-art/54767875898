@@ -1,0 +1,6 @@
+{
+  "name": "Поле чудес · Español — Հայերեն",
+  "description": "Интерактивная игра «Поле чудес» с барабаном для изучения прошедших времён испанского языка с переводом на армянский (3 части, 60 вопросов).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

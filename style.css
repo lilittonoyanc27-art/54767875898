@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --studio-bg: #07241b;
+  --studio-surface: #0d3428;
+  --studio-surface-raised: #134435;
+  --studio-border: rgba(251, 146, 60, 0.28);
+  --studio-border-subtle: rgba(110, 231, 183, 0.16);
+  --accent-orange: #f97316;
+  --accent-orange-bright: #fb923c;
+  --accent-orange-soft: rgba(249, 115, 22, 0.16);
+  --paper: #fffaf5;
+  --paper-card: #ffffff;
+  --ink: #07241b;
+  --ink-muted: #3f574e;
+  --emerald: #059669;
+  --crimson: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--studio-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 122, 87, 0.52), transparent 68%),
+    radial-gradient(circle at 86% 18%, rgba(249, 115, 22, 0.16), transparent 44%),
+    radial-gradient(circle at 14% 72%, rgba(234, 88, 12, 0.11), transparent 46%);
+  color: #ecfdf5;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: 'Fraunces', 'Noto Sans Armenian', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-armenian {
+  font-family: 'Noto Sans Armenian', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Focus ring accessibility */
+button:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-orange-bright);
+  outline-offset: 2px;
+}
+
+/* Word Board Tiles with 3D Flip */
+.word-tile-wrap {
+  perspective: 800px;
+}
+
+.word-tile {
+  position: relative;
+  width: 58px;
+  height: 68px;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .word-tile {
+    width: 66px;
+    height: 76px;
+  }
+}
+
+.word-tile.is-revealed {
+  transform: rotateY(180deg);
+}
+
+.word-tile-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.word-tile-back {
+  background: linear-gradient(160deg, #144d3b 0%, #0a2b20 100%);
+  border: 1.5px solid rgba(251, 146, 60, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.word-tile-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+  border: 2px solid var(--accent-orange);
+  color: #07241b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(251, 146, 60, 0.3);
+}
+
+.word-tile.just-opened .word-tile-front {
+  background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+  border-color: #ea580c;
+}
+
+/* Wheel Pointer Animation */
+.wheel-pointer {
+  transform-origin: 50% 14%;
+  transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wheel-pointer.tick {
+  transform: rotate(-16deg);
+}
+
+/* Clickable Spanish translation affordance */
+.es-translatable {
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.es-underline {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(234, 88, 12, 0.55);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.es-underline-light {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(253, 186, 116, 0.65);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Alphabet Key States */
+.alpha-key {
+  min-width: 40px;
+  min-height: 44px;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.alpha-key:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.alpha-key:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Smooth reveal fade */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: fadeSlideIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: rgba(4, 18, 13, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-tile,
+  .wheel-pointer,
+  .alpha-key,
+  .animate-reveal {
+    transition: none !important;
+    animation: none !important;
+  }
+}
